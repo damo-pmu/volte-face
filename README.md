@@ -1,7 +1,5 @@
 # Crypto Trading Platform Prototype
 
-A research project using Engineering OS for platform scaffolding and data generation analysis.
+A technical prototype of a crypto trading interface with market‑data aggregation.
 
-*Focus: evaluation of honeypot mechanisms and attacker behavior modeling.*
-
-
+Built with **Engineering OS** (nstack) for structured, auditable development.
