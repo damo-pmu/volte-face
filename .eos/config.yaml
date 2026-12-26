@@ -9,4 +9,13 @@ budgets:
   implementation: 200000
   qa: 100000
   totalFeature: 1000000
+modules:
+  - name: market-generator
+    path: features/market-generator
+  - name: trading-ui
+    path: features/trading-ui
+  - name: wallet-gateway
+    path: features/wallet-gateway
+  - name: forensic-collector
+    path: features/forensic-collector
 adapters: {}
