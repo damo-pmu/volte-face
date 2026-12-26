@@ -5,7 +5,7 @@
 Follow the **Engineering OS** workflow strictly.
 
 ### 1. Repository Setup (Phase 1)
-- Create an isolated project directory: `~/projects/<nom>/`.
+- Create an isolated project directory (e.g., `projects/<nom>/`, relative to your home).
 - Initialize a Python virtual environment (`venv`).
 - Install `nstack` via pip inside the venv only.
 - Run `eos init` to index the repository and generate `.eos/`, `.mcp.json`, workflows, etc.

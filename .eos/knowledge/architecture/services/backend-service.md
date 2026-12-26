@@ -4,7 +4,7 @@
 Génération de fausses données, capture silencieuse, simulation des interactions.
 
 ## Stack
-- Python (venv isolé, ~/projects/crypto_honeypot/venv)
+- Python (venv isolé, venv/ à la racine du projet)
 - Flask ou équivalent léger
 - SQLite chiffré pour la base forensique
 
