@@ -1,0 +1,145 @@
+# Repository hooks: immediate feedback before every commit.
+# Bypassable (--no-verify), therefore never a guarantee: CI runs the same
+# configuration (the "Hooks and secrets" job). Install with: pre-commit install
+#
+# Updates: Dependabot on GitHub (.github/dependabot.yml), by hand elsewhere; off GitHub the
+# hooks on GitHub's files find none: skipped, or passed. Dependabot does not know the version of
+# gitleaks-history: align it with the one of the gitleaks hook.
+# pre-commit autoupdate only sees tags on the default branch: do not use it.
+
+minimum_pre_commit_version: "3.2.0"  # the stage names below
+default_install_hook_types: [pre-commit, commit-msg, pre-push]  # the message is read too
+default_stages: [pre-commit]  # a hook runs at commit only, unless it names its stages
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        stages: [pre-commit]  # its own default adds the push
+      # Also outside a git merge: Copier writes its update conflicts straight into the
+      # files. The configuration its documentation recommends.
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+      - id: check-executables-have-shebangs
+        stages: [pre-commit]
+      - id: check-shebang-scripts-are-executable
+        stages: [pre-commit]
+      # Actually loads the YAML: refuses duplicate keys, which PyYAML accepts silently.
+      - id: check-yaml
+
+  # YAML style and traps ("yes"/"on" values, indentation). --strict: warnings block
+  # too. Rules: .yamllint.yaml
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--strict]
+
+  # GitHub files validated against their schemas, bundled in the tool: offline.
+  # The workflows are covered by actionlint.
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
+    hooks:
+      - id: check-dependabot
+      - id: check-github-issue-forms
+      - id: check-github-issue-config
+
+  # Workflow security. Offline, so local and CI results are identical.
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+        # An empty token variable makes zizmor refuse its option before --offline counts (#327).
+        entry: env -u GH_TOKEN -u GITHUB_TOKEN -u ZIZMOR_GITHUB_TOKEN zizmor
+        args: [--no-progress, --offline]
+
+  # Workflow validity. shellcheck disabled: absent locally, present on GitHub runners,
+  # it would give different results.
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+        args: [-shellcheck=, -pyflakes=]
+
+  # At commit time: only scans the staged changes.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      # In CI: the whole git history. --redact, because CI logs are public.
+      - id: gitleaks-history
+        name: Secrets in the whole git history
+        language: golang
+        additional_dependencies: [github.com/zricethezav/gitleaks/v8@v8.30.1]
+        entry: gitleaks git --redact --verbose
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
+
+      # A link into one person's assistant session names their account on a page anyone
+      # reads: refused in a file and in a commit message. CI reads the messages again.
+      # Only a session, a conversation or a share: a link to the assistant's site is a link.
+      - id: no-session-link
+        name: No link to a private assistant session
+        language: pygrep
+        entry: >-
+          (?ix)\b(
+          claude\.ai/(code/session|chat/|share/)
+          |(chatgpt\.com|chat\.openai\.com)/(c/|share/|g/[^/\s]+/c/)
+          |gemini\.google\.com/(app/[0-9a-f]|share/)
+          |copilot\.microsoft\.com/(chats/|shares/)
+          )
+        stages: [pre-commit, commit-msg, manual]
+
+      # Git reads trailers from the message's last paragraph only: an Agent-Session line above a
+      # blank line — before a Co-Authored-By given in its own -m, say — names no session, and
+      # pr-check would say so only after the push. Git itself judges here: a message that names
+      # a session git does not read as a trailer is refused, with the correction. A rebase or a
+      # cherry-pick never runs this hook: .nstack/fitness-before-push.sh reads the same before a push.
+      # In an agent's session (NSTACK_AGENT, set by nstack agent run), a message with no session is
+      # refused: git merge runs this hook too; pr-check reads an agent's merges in CI (#557).
+      - id: agent-session-trailer
+        name: "Agent-Session in the last paragraph: no blank line inside the trailer block"
+        language: system
+        entry: >-
+          sh -c 'if ! grep -qiE "^agent-session[[:blank:]]*:" "$1"; then [ -z "$NSTACK_AGENT" ] && exit 0;
+          echo "Agent $NSTACK_AGENT: every commit you make, a merge too, carries Agent-Session: <your session>
+          in its last paragraph: add -m \"Agent-Session: <your session>\" after your message. A merge: git merge
+          origin/main -m \"Merge origin/main\" -m \"Agent-Session: <your session>\"; one stopped on a conflict,
+          once resolved: git commit -m \"Merge origin/main\" -m \"Agent-Session: <your session>\"." >&2; exit 1; fi;
+          git interpret-trailers --parse --no-divider "$1" | grep -qi "^agent-session:" && exit 0;
+          echo "Agent-Session is not in the last paragraph of the message, so git reads no session: put it
+          with Co-Authored-By and any other trailer in one block, no blank line between them." >&2;
+          exit 1' --
+        stages: [commit-msg]
+
+      # At a commit, the formatter each module declares (commands.format), on the modules whose
+      # files are staged: a module's own command, in seconds, never a build. Where nstack, or the
+      # module's tool, is not installed here, it says so and lets the commit go: Module checks
+      # judges in CI. .nstack/format-before-commit.sh.
+      - id: nstack-format
+        name: NapkinStack modules' formatters (commands.format)
+        language: system
+        entry: sh .nstack/format-before-commit.sh
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # Before a push, the fitness functions CI runs on every pull request — a fault seen here,
+      # not after a round trip. The commit pushed is judged, not the files left uncommitted
+      # beside it. The skills are left to CI: what they are generated from is
+      # the engine's version, which a contributor's may not be. Where nstack is not
+      # installed, it says so and lets the push go: CI still judges. An engine behind the
+      # project's version is refused, never trusted: .nstack/fitness-before-push.sh.
+      - id: nstack-fitness
+        name: NapkinStack fitness functions (manifests, boundaries, plan, hygiene)
+        language: system
+        entry: sh .nstack/fitness-before-push.sh
+        pass_filenames: false
+        always_run: true
+        verbose: true  # else pre-commit hides, on a push that passes, what was judged
+        stages: [pre-push]

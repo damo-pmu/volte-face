@@ -22,7 +22,7 @@ Les exigences produit (PDR-0001, PDR-0002) nécessitent une façade publique cr�
 | Déploiement | Uvicorn / Gunicorn derrière Caddy | Isolation réseau et TLS |
 
 ### Isolation
-- Tout le code vit sous un répertoire projet isolé (`~/projects/crypto_honeypot/`).
+- Tout le code vit sous un répertoire projet isolé (racine du dépôt).
 - Dépendances Python installées **uniquement** dans le `venv` du projet.
 - Aucune installation globale (`pip install --global` interdit).
 - Aucun appel à une blockchain réelle ; toutes les transactions sont simulées côté serveur.
