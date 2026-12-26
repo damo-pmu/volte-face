@@ -1,0 +1,42 @@
+name: phase2-product-design
+description: Conception produit, architecture et threat modeling pour la plateforme de trading crypto (Phase 2)
+status: active
+phases:
+  - name: product-spec
+    title: Spécifications produit (UX/Trading)
+    artifacts:
+      - docs/product-spec.md
+    exit_criteria:
+      - Parcours utilisateur défini
+      - Design system décrit
+      - Stratégie de génération de fausses données
+    owner: expert-product-ux
+  - name: architecture
+    title: Architecture backend leurre / façade
+    artifacts:
+      - .eos/knowledge/architecture/services/front-service.md
+      - .eos/knowledge/architecture/services/backend-service.md
+      - .eos/knowledge/architecture/services/database-service.md
+      - .eos/knowledge/decisions/adr-001-facade-backend.md
+    exit_criteria:
+      - Séparation façade / backend leurre
+      - Endpoints déguisés documentés
+      - Base de données forensique isolée
+    owner: expert-cyber-ia
+  - name: threat-modeling
+    title: Threat modeling et capture forensique
+    artifacts:
+      - docs/threat-model.md
+      - docs/data-generation.md
+    exit_criteria:
+      - Vecteurs d'attaque identifiés
+      - Canaries et pièges définis
+      - Intégrité des logs pour autorités
+    owner: expert-cyber-ia
+gates:
+  - name: review-phase2
+    required_artifacts:
+      - docs/product-spec.md
+      - docs/threat-model.md
+      - .eos/knowledge/decisions/adr-001-facade-backend.md
+    approver: humain

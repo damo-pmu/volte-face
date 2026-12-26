@@ -1,0 +1,12 @@
+projectName: repo
+embedding:
+  provider: openai
+  model: text-embedding-3-small
+budgets:
+  refinement: 50000
+  design: 80000
+  planning: 40000
+  implementation: 200000
+  qa: 100000
+  totalFeature: 1000000
+adapters: {}
