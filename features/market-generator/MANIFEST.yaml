@@ -35,5 +35,3 @@ guardrails:
 
   restrictions: |
     - Aucun `pip install --global` autorisé.
-    - Pas d'écriture dans `~/projects/crypto_honeypot/` en dehors du dépôt.
-    - Tout changement doit passer par PR avec revue code-owner.

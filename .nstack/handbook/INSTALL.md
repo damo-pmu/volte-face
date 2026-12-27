@@ -125,6 +125,17 @@ The merge keeps the project's adaptations and never touches the modules' code. A
 stays marked in the file, uncommitted: the team decides, and both the hook and CI reject
 any remaining marker.
 
+**The framework's repository was renamed**, `NapkinStack/engineering-os` to `NapkinStack/napkinstack`.
+A project made before records the former address, `_src_path` in `.copier-answers.yml`: `nstack
+update` reads the new one, writes it in the same commit and says so, whatever the form recorded
+(`https`, `ssh`, `gh:`); a mirror, or any other source, stays as it is. A project that stays at its
+version for now changes that one line, in a pull request of its own, and any later update starts
+from it:
+
+```bash
+sed -i.bak -E '/^_src_path:/s#((//|@)github\.com[:/]|gh:)NapkinStack/engineering-os(\.git)?$#\1NapkinStack/napkinstack\3#' .copier-answers.yml && rm .copier-answers.yml.bak
+```
+
 ## When the framework is wrong
 
 A message that misleads, a check that misjudges, a page that contradicts a command: it is not
@@ -523,7 +534,7 @@ nstack release [module]   # a module's artefacts into dist/<module>, when comman
 nstack pr-check --body-file <file> [--labels a,b]   # test sheet and cycle, as CI reads them from the pull request
                                                     # with a token and one open pull request at the head, its own labels are read
 nstack attest --body-file <file> [--labels a,b]     # the CI's checks run here, recorded on the commit; labels as pr-check takes them
-                                                    # module checks kept while what they read is unchanged, by the same person, 7 days at most (--again runs them)
+                                                    # module checks kept while what they read is unchanged, by the same person, within the bounds of 07-governance.md §7 (--again runs them)
                                                     # again on the same commit, the steps reading only the tree are kept too: a re-read runs the sheet's and the messages' checks
                                                     # the record is a git note in your identity: none set (user.name, user.email), nothing runs
 nstack attest --void <commit> --reason "<why>"     # a record known unsound: never kept from again, the head attested again
@@ -612,10 +623,10 @@ Wiring them, and `run`, onto your own tooling is your job. The **names** never c
 - [ ] The `check` and `test` commands of every module, in its `MANIFEST.yaml`
 - [ ] The contract format chosen, and the contract tests and the comparator behind
       `commands.compat` that go with it
-- [ ] The review budget (400 lines / 15 files are a starting point): `nstack config review_budget_lines <n>`
+- [ ] The review budget (its default and why: `.nstack/handbook/05-workflow.md` §4): `nstack config review_budget_lines <n>`
       and `review_budget_files <n>`, if yours differs
-- [ ] The lot size — how many deliverables of one module one pull request may deliver, 4 by default
-      (`.nstack/playbooks/coordination.md`): `nstack config lot_size <n>`, if yours differs
+- [ ] The lot size — how many deliverables of one module one pull request may deliver
+      (`.nstack/playbooks/coordination.md`): `nstack config lot_size` says it, `nstack config lot_size <n>` changes it
 - [ ] Re-read the `description` fields in `.nstack/skills.yaml` — they are what triggers
       the skills, and they must speak your domain's vocabulary
 - [ ] The `e2e` command of every user-facing module, and the tools that drive a browser or
