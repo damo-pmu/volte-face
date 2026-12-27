@@ -25,9 +25,9 @@ Volte-Face is a high-fidelity cryptocurrency trading and market-data aggregation
 
 ## 3. Architectural Boundaries (Engineering OS / NapkinStack)
 
-- `app/` – Front-end trading terminal, wallet adapter UI, and client analytics dispatcher.
+- `modules/market-data/src/` – Flask front-end trading terminal, wallet adapter UI (static/templates), client analytics dispatcher, and REST API routes.
 - `modules/` – Isolated domain modules (market-data generator, simulated order engine, wallet session handler, telemetry collector) governed by explicit contracts (`nstack compat`).
-- `features/` – End-to-end user journeys and acceptance criteria tracked across NapkinStack delivery cycles.
+- `docs/` — End-to-end user journeys, PDR/ADR records, and governance tracked across NapkinStack delivery cycles.
 
 ---
 
