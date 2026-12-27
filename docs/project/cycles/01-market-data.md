@@ -50,6 +50,6 @@ A `market-data` module with its `MANIFEST.yaml`, bootstrap command, and a local 
 
 ## Closure
 
-Written at the end.
+D1 was delivered and accepted: the `market-data` module boots locally and emits synthetic bid/ask feeds for BTC-USDT and ETH-USDT (PR #15, merged as `f8c04cb`). The success criterion recorded at this closure is the synthetic feed acceptance. Nothing was deferred; the next framing starts from the order‑simulator candidate.
 
-**Documents brought current:** README.md (from charter front page), module map — each via PRs after acceptance.
+**Documents brought current:** README.md (from the charter front page) and the module map, each via its pull request after acceptance.
