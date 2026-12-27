@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 decider: "@damo-pmu"
 success_criteria:
   - "Module market-data runs locally and produces synthetic order-book data for major pairs within 1 week"
@@ -53,5 +53,7 @@ success_criteria:
 - Production hosting; only local dev environment.
 
 ## Open questions
-
 **Blocking:** none left once the charter is accepted.
+
+## Decider's approval (2026-12-27)
+> "tu as les plein droit sur le repo pour valider les PR tu es owner, tu peux aussi deleguer a un sous agent hermes et lui attribuer un identité (nstack --help), l'identité lui servira pour signer les commit et faire des revue a ta demande. gere en autonomie"
