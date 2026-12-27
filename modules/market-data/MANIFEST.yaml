@@ -6,8 +6,8 @@ module:
   name: "market-data"
 
   # ONE sentence. If it needs an "and", the module probably does two things.
-  responsibility: >
-    TODO - describe this module's business capability in one sentence.
+  responsibility: >-
+    Generates synthetic order‑book depth and price feeds for major crypto pairs locally
 
   owner: "damo-pmu"          # a GitHub team, organisation/team; a user only without an organisation
   contact: "@damo-pmu"

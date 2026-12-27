@@ -3,7 +3,9 @@
 What this module is for, who owns it and how critical it is: its
 [MANIFEST.yaml](./MANIFEST.yaml), the one place they are written.
 
-<A diagram, with its legend: what this module provides, what it consumes, who uses it.>
+Provides: market-data (synthetic order‑book depth & price feeds for major crypto pairs).
+Consumes: none.
+Used by: retail & research users of the trading terminal.
 
 ## Getting started
 
