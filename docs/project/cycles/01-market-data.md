@@ -1,10 +1,12 @@
 ---
 goal: "market-data module generates synthetic order-book depth for major crypto pairs locally"
-status: accepted
+status: closed
 # accepted on the decider's word, 2026-12-27 (Discord): full rights granted to merge autonomously
 appetite_weeks: 1
 start: 2026-12-27
 end: 2027-01-03
+ended_on: 2027-01-03
+outcome: completed
 deliverables:
   - id: D1
     title: "Synthetic market-data engine boots and emits bid/ask feeds"
