@@ -1,0 +1,37 @@
+identity: market-generator
+owner: damo-pmu
+criticality: standard
+lifecycle: active
+
+contracts:
+  provides: []
+  consumes: []
+
+commands:
+  bootstrap: nstack bootstrap market-generator
+  format: nstack format market-generator
+  check: nstack check market-generator
+  test: nstack test market-generator
+  e2e: nstack e2e market-generator
+  clean: nstack clean market-generator
+
+surface:
+  description: |
+    Génère des données de marché réalistes (prix, volumes) pour les paires crypto listées.
+    Fournit des endpoints API publics via Flask : `/api/market/<pair>`, `/api/orderbook/<pair>`.
+  dependencies: |
+    - Tout le code vit sous un répertoire projet isolé (racine du dépôt).
+    - Python (venv isolé, venv/ à la racine du projet)
+    - Flask ou équivalent léger
+    - SQLite chiffré pour la base forensique
+    - Aucun on-chain réel ; toutes les transactions sont simulées côté serveur.
+
+guardrails:
+  description: |
+    - Pas de dépendance globale (tout dans venv).
+    - Pas d'appel blockchain réel ; interactions simulées côté serveur.
+    - Pas de modification de fichiers en dehors de `features/market-generator/`.
+    - Pas de codes propriétaires ni de clés API réelles dans le code.
+
+  restrictions: |
+    - Aucun `pip install --global` autorisé.

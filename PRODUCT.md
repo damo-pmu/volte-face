@@ -1,34 +1,100 @@
-# Product Vision & Functional Specification — Volte-Face
+# Product: Volte-Face Crypto Trading Platform
 
-## 1. Overview & Positioning
+## Overview
+Volte-Face is a technical prototype of a crypto trading interface with market-data aggregation. Built with **Engineering OS** (nstack) for structured, auditable development.
 
-Volte-Face is a high-fidelity cryptocurrency trading and market-data aggregation prototype designed for research, UX benchmarking, and security telemetry evaluation. It delivers an institutional-grade Web3 trading experience backed by a deterministic, high-throughput market simulation engine.
+## Core Objectives
 
-## 2. Core Functional Pillars
+### Primary Goal
+Create a credible trading platform that captures and analyzes attacker interactions while maintaining a realistic trading experience.
 
-### 2.1 Trading Interface & Web3 UX
-- High-End Trading Terminal: Low-latency responsive interface featuring interactive depth charts, live order books, trade history feeds, and portfolio analytics.
-- Non-Custodial Wallet Connectors (Simulation Mode): Full front-end integration for standard Web3 providers (MetaMask, WalletConnect, Phantom) supporting session handshake, address display, and signature request flows.
-- Engagement & Product Modules:
-    - VIP Staking & Yield Vaults: Simulated tiered yield programs and lock-up calculators.
-    - Programmatic Trading API: Self-service mock API key generation portal and sandbox endpoints for automated strategies.
-    - Referral & Account Tiers: Interactive onboarding, tier progression, and support ticket workflows.
+### Target Users
+- Web3 scammers (phishing wallet, malicious signatures)
+- Automated bots (scraping, API injection, brute force)
+- AI-assisted attackers (reconnaissance, known exploit exploitation)
 
-### 2.2 Synthetic Market-Data & Liquidity Engine
-- Realistic Order Book Generation: Continuous generation of coherent bid/ask spreads, market depth, and order matching dynamics across major crypto pairs.
-- Historical & Whale Activity Simulation: Seeded transaction histories, realistic wallet balances, and market alert feeds to maintain high platform liquidity perception.
+## Product Scope
 
-### 2.3 Security, Isolation & Event Telemetry
-- Zero On-Chain Execution (Strict Sandbox Guarantee): All wallet interactions, order placements, deposits, and withdrawals are strictly simulated in-memory or in isolated storage. No real blockchain transactions, private key custody, or mainnet fund transfers are wired into the application.
-- Structured Event Telemetry & Audit Trail: All client-side and API interactions (session metadata, payload structures, rate anomalies, signature attempts) are asynchronously captured via standard analytics endpoints into an isolated, append-only, timestamped audit store for research and anomaly analysis.
-- Environment Compartmentalization: Dependencies, build artifacts, and runtime storage are strictly scoped to the project workspace and containerized boundaries.
+### Features
+- **Wallet Connect** (simulated, no on-chain)
+- **Order Book** (dynamic, coherent by pair)
+- **Transaction History** (realistic timestamps, amounts, addresses)
+- **Whale Portfolios** (plausible balances, realistic activity)
+- **Staking VIP** (realistic APY, simulated rewards)
+- **Market Data** (prices, volumes, spreads, continuous updates)
+- **Alerts** (simulated real-time market notifications)
+- **Design** (dark/light theme, country flags, Web3 high-end interface)
 
-## 3. Architectural Boundaries (Engineering OS / NapkinStack)
+### Technical Architecture
+- **Backend**: Flask server with API routes (`/api/market/<pair>`, `/api/orderbook/<pair>`)
+- **Data**: Simulated on-chain transactions with realistic timestamps and amounts
+- **Database**: Encrypted SQLite for forensically captured logs
+- **Security**: No real blockchain interactions; all operations simulated server-side
 
-- `modules/market-data/src/` – Flask front-end trading terminal, wallet adapter UI (static/templates), client analytics dispatcher, and REST API routes.
-- `modules/` – Isolated domain modules (market-data generator, simulated order engine, wallet session handler, telemetry collector) governed by explicit contracts (`nstack compat`).
-- `docs/` — End-to-end user journeys, PDR/ADR records, and governance tracked across NapkinStack delivery cycles.
+### Non-Features
+- No real blockchain transactions
+- No actual wallet connections (simulated)
+- No real market data feeds
+- No real trading execution
+- No real user authentication
 
----
+## Technical Specifications
 
-*Document kept in the repository at the root level for reference only; contains no secrets.*
+### Infrastructure
+- **Language**: Python (Flask server)
+- **Database**: Encrypted SQLite (forensically captured logs)
+- **Security**: Simulated wallet connections, fake API keys, simulated transactions
+- **Deployment**: Containerized (not specified in prototype)
+
+### Development Framework
+- **Framework**: Engineering OS (nstack) for disciplined, AI-native development
+- **Workflow**: Structured DAG with phases: Refine → Plan → Execute → Review
+- **Documentation**: ADRs for architectural decisions, PDRs for product decisions
+- **Tooling**: nstack CLI, GitHub Actions, CI/CD pipeline
+
+## Product Lifecycle
+
+### Current State
+- **Phase**: Active (Product Spec)
+- **Gate**: `review-phase2` validated (product spec, threat model, architecture defined)
+- **Gate**: `review-phase2` pending approval on GitHub settings
+
+### Next Steps
+1. Apply GitHub settings (G4-G20) to enable `nstack update`
+2. Run `nstack doctor`, `nstack fitness`, `nstack check`
+3. Merge into main branch with proper review
+4. Continue development toward Phase 3 (data generation and UI façade)
+
+## Technical Documentation
+
+### Key Files
+- `docs/product-spec.md` - Detailed product specification
+- `docs/threat-model.md` - Attack vectors and countermeasures
+- `docs/data-generation.md` - Realistic data generation methodology
+- `features/market-generator/MANIFEST.yaml` - Module specifications
+- `docs/adr/README.md` - Architecture Decision Records (0001-architecture, 0002-forensics)
+- `docs/pdr/README.md` - Product Decision Records (0001-product-ux, 0002-trading)
+- `docs/governance/workstreams.md` - Workstreams and milestones
+
+## Development Cycle
+
+### Current State
+- **Branch**: `nstack/update-v0.53.0` (main branch with framework updates)
+- **Status**: `.eos` residue removed, framework aligned with v0.53.0
+- **Pending**: GitHub settings configuration (G4-G20), GitHub PR approval
+
+## Next Actions
+1. Apply GitHub settings via `nstack settings --apply` (requires gh login)
+2. Run `nstack doctor`, `nstack fitness`, `nstack check` to validate
+3. Create PR for review and merge into main
+4. Continue development with `nstack update` and `nstack skills` as needed
+
+## Product Decision Records (PDRs)
+- **PDR-0001**: product-ux — product intent and UX/trading strategy
+- **PDR-0002**: trading — trading UI design and market data features
+
+## Architecture Decision Records (ADRs)
+- **ADR-0001**: architecture — backend leurre / façade réaliste separation
+- **ADR-0002**: forensics — forensic capture and log integrity standards
+
+The product is ready for review and merge once GitHub settings are configured.
