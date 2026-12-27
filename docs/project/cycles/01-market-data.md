@@ -9,7 +9,7 @@ deliverables:
   - id: D1
     title: "Synthetic market-data engine boots and emits bid/ask feeds"
     module: "market-data"
-    state: ready
+    state: accepted
     acceptance:
       - "Given the market-data module is bootstrapped, when the agent runs `nstack run market-data`, then a bid/ask feed appears for BTC-USDT and ETH-USDT within the cycle"
 ---
