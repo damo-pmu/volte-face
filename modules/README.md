@@ -1,6 +1,6 @@
 # Modules
 
-<A diagram of this project's modules and the contracts between them, with its legend.>
+- market-data: synthetic order‑book depth (provides). Consumes: none.
 
 Brought current by the pull request that creates, merges or retires a module.
 
