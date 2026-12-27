@@ -1,0 +1,93 @@
+# Machine-readable source of truth for the module.
+# Read by: humans (onboarding), agents (scoping), CI (fitness functions).
+# Any divergence between this file and the code fails CI.
+
+module:
+  name: "market-data"
+
+  # ONE sentence. If it needs an "and", the module probably does two things.
+  responsibility: >-
+    Generates synthetic order‑book depth and price feeds for major crypto pairs locally
+
+  owner: "damo-pmu"          # a GitHub team, organisation/team; a user only without an organisation
+  contact: "@damo-pmu"
+
+  # proposed | active | maintenance | deprecated | retired   (.nstack/handbook/02-modules.md §6)
+  lifecycle: proposed
+
+  # What does a failure of this module cost? nothing, thrown away | a user's patience |
+  # a day of work | a key, an order, money, personal data. The decider settles it; what
+  # each value requires is the table in .nstack/handbook/05-workflow.md §7.
+  # prototype | standard | high | critical
+  criticality: "standard"
+
+  # Does a user see this module? true requires a test sheet on its pull requests from
+  # standard up (.nstack/handbook/05-workflow.md §7).
+  user_facing: true
+
+  # The module's name in the code, when it differs from the folder (package, namespace).
+  # Used by boundary detection.
+  # code_name: market-data
+
+  # Only when lifecycle = deprecated. The check turns red once the date has passed.
+  # deprecation:
+  #   replaced_by:
+  #   removal_date: YYYY-MM-DD
+
+# Contracts PROVIDED by this module. `path` holds its document (B7).
+provides: []
+#  - contract: market-data-api
+#    version: v1
+#    path: contracts/market-data-api/v1
+#    stability: experimental      # experimental | stable | deprecated
+#    # removal_date: YYYY-MM-DD   # required when stability = deprecated
+
+# Contracts CONSUMED - this is the DECLARED graph.
+# CI compares it with the contracts this module's files read: one read and not declared
+# fails (B1), one declared and never read is reported (B4), one nobody provides fails (B6).
+consumes: []
+#  - contract: identity-api
+#    version: v1
+#    module: identity
+
+# Modules whose release artefacts this module's release assembles — what a user installs,
+# made of theirs (.nstack/handbook/09-platform.md §2). Read in dist/<module>/, never in their
+# folders; `nstack release` runs them first (M11, B9).
+# assembles: []
+
+# Data owned. Nobody else accesses it directly: B5 looks for each table as it is named here. Where
+# queries name its schema, declare it so (public.invoices); where both are written, declare both.
+data:
+  owns: []
+
+# Significant external dependencies.
+# Each one declares its exit strategy (.nstack/handbook/06-decisions.md §3).
+dependencies: []
+#  - name:
+#    purpose:
+#    adr:
+#    exit_strategy:
+
+# Standard verbs: the same names everywhere, running this module's stack commands
+# (.nstack/handbook/09-platform.md §2). `nstack <verb> <module>` runs them from this folder.
+# No stack is imposed. check and test are required once the module holds more than its
+# description (fitness M7): declare them before its first file of code.
+commands:
+  check:
+    - echo "no lint yet"
+  test:
+    - echo "no tests yet"
+  bootstrap:
+    - echo "bootstrap placeholder"
+
+# evidence:                      # optional, with e2e: what its scenarios provoke on purpose (M12)
+#   provoked:                    # a warning or an error not declared here is said after the run:
+#     - pattern: "key refused"   # an error fails it, a warning fails from criticality high
+#       level: warning           # warning | error
+#       scenario: S3             # the scenario that provokes it, for the reader
+#   levels: '^(?P<level>\w+)\|'  # only if the logs say their level in an uncommon form
+
+docs:
+  readme: README.md
+  agents: AGENTS.md
+  # runbook: docs/runbook.md     # required when criticality >= high
