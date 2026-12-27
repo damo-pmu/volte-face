@@ -12,3 +12,4 @@
 /.copier-answers.yml           @damo-pmu
 
 # Modules — one line per module, added by the scaffolding.
+/modules/market-data/          @damo-pmu
