@@ -26,6 +26,8 @@ commands:
     - echo "no tests yet"
   bootstrap:
     - echo "bootstrap placeholder"
+  run:
+    - python src/run.py
 docs:
   readme: README.md
   agents: AGENTS.md

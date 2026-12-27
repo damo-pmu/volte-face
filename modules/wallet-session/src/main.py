@@ -1,8 +1,9 @@
 # Flask app for the wallet-session module.
 
 from flask import Flask, request, jsonify, render_template
-from .session import WalletSessionSimulator
 import threading
+import time
+from .session import WalletSessionSimulator
 
 app = Flask(__name__)
 wallet_sim = WalletSessionSimulator()
