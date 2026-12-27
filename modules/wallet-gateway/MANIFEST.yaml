@@ -1,0 +1,22 @@
+module:
+  name: wallet-gateway
+  responsibility: Simule des connexions de wallets (MetaMask, WalletConnect, Phantom) et capture les payloads pour analyse forensique.
+  owner: damo-pmu
+  lifecycle: active
+  criticality: standard
+  user_facing: true
+
+provides: []
+consumes: []
+
+commands:
+  bootstrap: bash run.sh
+  format: nstack format wallet-gateway
+  check: bash check-modules.sh
+  test: bash test.sh
+  e2e: nstack e2e wallet-gateway
+  clean: nstack clean wallet-gateway
+
+docs:
+  readme: README.md
+  agents: AGENTS.md

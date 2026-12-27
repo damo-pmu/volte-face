@@ -1,0 +1,22 @@
+module:
+  name: trading-ui
+  responsibility: Affiche le carnet d'ordres, les winners/losers et les données de marché en temps réel.
+  owner: damo-pmu
+  lifecycle: active
+  criticality: standard
+  user_facing: true
+
+provides: []
+consumes: []
+
+commands:
+  bootstrap: bash run.sh
+  format: nstack format trading-ui
+  check: bash check-modules.sh
+  test: bash test.sh
+  e2e: nstack e2e trading-ui
+  clean: nstack clean trading-ui
+
+docs:
+  readme: README.md
+  agents: AGENTS.md

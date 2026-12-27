@@ -11,11 +11,11 @@ budgets:
   totalFeature: 1000000
 modules:
   - name: market-generator
-    path: features/market-generator
+    path: modules/market-generator
   - name: trading-ui
-    path: features/trading-ui
+    path: modules/trading-ui
   - name: wallet-gateway
-    path: features/wallet-gateway
+    path: modules/wallet-gateway
   - name: forensic-collector
-    path: features/forensic-collector
+    path: modules/forensic-collector
 adapters: {}

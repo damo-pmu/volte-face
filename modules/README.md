@@ -1,9 +1,18 @@
-# Modules
+# Crypto Honeypot Modules Map
 
-<A diagram of this project's modules and the contracts between them, with its legend.>
+This project contains four independent modules, each following the Engineering-OS nstack framework:
 
-Brought current by the pull request that creates, merges or retires a module.
+## modules/
+- **market-generator**: Generates realistic market data (prices, volumes) for crypto pairs.
+- **trading-ui**: Responsive frontend displaying market data, order books, winners/losers.
+- **wallet-gateway**: Simulates wallet connection endpoints for forensic capture.
+- **forensic-collector**: Collects forensic telemetry silently (IP, User-Agent, wallet connections, payloads) in isolated SQLite DB.
 
-What a module is, when to split one and what its folder holds:
-[`.nstack/handbook/02-modules.md`](../.nstack/handbook/02-modules.md). Creating one:
-[`.nstack/handbook/INSTALL.md`](../.nstack/handbook/INSTALL.md).
+Each module has:
+- `MANIFEST.yaml` defining identity, lifecycle, commands, and guardrails.
+- `charter.md` defining scope, responsibilities, and acceptance criteria.
+- `check-modules.sh`, `run.sh`, `test.sh` for nstack compliance.
+- `tests/` directory with first smoke test.
+- `README.md` and `AGENTS.md` (where permitted) describing module purpose.
+
+Modules are defined in `.eos/config.yaml` and must be registered via `nstack` commands.

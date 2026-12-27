@@ -1,0 +1,23 @@
+module:
+  name: forensic-collector
+  responsibility: >-
+    Collecte de télémétrie forensique silencieuse : IP, User-Agent, empreinte navigateur, adresses de wallets connectés, payloads, tentatives d'injection. Stocke dans une base SQLite isolée avec hash SHA-256 par enregistrement.
+  owner: damo-pmu
+  lifecycle: active
+  criticality: standard
+  user_facing: true
+
+provides: []
+consumes: []
+
+commands:
+  bootstrap: bash run.sh
+  format: nstack format forensic-collector
+  check: bash check-modules.sh
+  test: bash test.sh
+  e2e: nstack e2e forensic-collector
+  clean: nstack clean forensic-collector
+
+docs:
+  readme: README.md
+  agents: AGENTS.md

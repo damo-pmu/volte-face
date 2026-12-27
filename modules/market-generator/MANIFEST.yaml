@@ -1,0 +1,22 @@
+module:
+  name: market-generator
+  responsibility: Génère des données de marché réalistes (prix, volumes) pour les paires crypto listées.
+  owner: damo-pmu
+  lifecycle: active
+  criticality: standard
+  user_facing: true
+
+provides: []
+consumes: []
+
+commands:
+  bootstrap: bash run.sh
+  format: nstack format market-generator
+  check: bash check-modules.sh
+  test: bash test.sh
+  e2e: nstack e2e market-generator
+  clean: nstack clean market-generator
+
+docs:
+  readme: README.md
+  agents: AGENTS.md
