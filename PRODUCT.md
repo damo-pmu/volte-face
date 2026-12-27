@@ -72,13 +72,9 @@ Create a credible trading platform that captures and analyzes attacker interacti
 - `docs/threat-model.md` - Attack vectors and countermeasures
 - `docs/data-generation.md` - Realistic data generation methodology
 - `features/market-generator/MANIFEST.yaml` - Module specifications
-- `docs/adr/README.md` - Architecture Decision Records
-- `docs/pdr/README.md` - Product Decision Records
-
-### Key Concepts
-- **Façade/Reule**: Strict separation between UI (credible) and backend (forensic capture)
-- **Data Generation**: Realistic market data with 7-day change calculations
-- **Security**: No real transactions, no real wallet connections, forensic log capture
+- `docs/adr/README.md` - Architecture Decision Records (0001-architecture, 0002-forensics)
+- `docs/pdr/README.md` - Product Decision Records (0001-product-ux, 0002-trading)
+- `docs/governance/workstreams.md` - Workstreams and milestones
 
 ## Development Cycle
 
@@ -94,23 +90,11 @@ Create a credible trading platform that captures and analyzes attacker interacti
 4. Continue development with `nstack update` and `nstack skills` as needed
 
 ## Product Decision Records (PDRs)
-- **PDR-0001**: Initial product specification (product-spec.md)
-- **PDR-0002**: Threat modeling approach (threat-model.md)
-- **PDR-0003**: Data generation methodology (data-generation.md)
-- **PDR-0004**: UI/UX design standards (product-spec.md, trading-ui charter)
-- **PDR-0005**: Forensic capture requirements (threat-model.md, data-generation.md)
+- **PDR-0001**: product-ux — product intent and UX/trading strategy
+- **PDR-0002**: trading — trading UI design and market data features
 
-## Product Decision Records (ADRs)
-- **ADR-001**: Architecture "Façade réaliste / Backend leurre" (v0.53.0)
-- **ADR-002**: Data generation principles (data-generation.md)
-- **ADR-003**: UI/UX design standards (product-spec.md, trading-ui charter)
-- **ADR-004**: Module structure and contracts (nstack modules.yaml)
-- **ADR-004**: Security and forensic capture requirements
-
-## Product Lifecycle Management
-- **Ready**: Product spec, threat model, data generation, UI design
-- **Ready for Review**: Gate `review-phase2` validated (3 artifacts required)
-- **Ready for Merge**: GitHub settings configured, PR workflow established
-- **Ready for Merge**: GitHub settings configured (G4-G20), PR workflow established
+## Architecture Decision Records (ADRs)
+- **ADR-0001**: architecture — backend leurre / façade réaliste separation
+- **ADR-0002**: forensics — forensic capture and log integrity standards
 
 The product is ready for review and merge once GitHub settings are configured.
