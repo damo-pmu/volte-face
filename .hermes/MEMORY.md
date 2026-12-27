@@ -12,7 +12,7 @@
 ## 2. Active `nstack` agent Roles
 - Agent identity: `reviewer` (App ID 6413226, slug `volte-face-reviewer`)
 - Identity stored securely: `~/.config/nstack/agents/reviewer/app.json` + `key.pem` (chmod 600)
-- Agent clone: `/home/ubuntu/projects/project-reviewer`
+- Agent clone: project-reviewer (folder beside this repository)
 - Permissions pending: `Contents: write` on `damo-pmu/volte-face` still being configured
 - CAPABLE OF: `nstack agent run reviewer -- <command>` for reviews/commits once App permissions finalized
 
