@@ -17,6 +17,13 @@ deliverables:
     state: ready
     acceptance:
       - "Given the wallet-session module is bootstrapped, when the agent runs `nstack run wallet-session`, then simulated connect/disconnect events appear within the cycle"
+lots:
+  - id: L1
+    deliverables: [D2]
+    alone: "order-simulator is its own module, its own review and verifier; independent failure blocks nothing else"
+  - id: L2
+    deliverables: [D3]
+    alone: "wallet-session is its own module, its own review and verifier; independent failure blocks nothing else"
 # What needs a person:
 # | Deliverable | Who | The literal gesture |
 # |---|---|---|
