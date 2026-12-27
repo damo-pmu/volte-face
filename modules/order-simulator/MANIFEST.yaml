@@ -1,0 +1,30 @@
+# Machine-readable source of truth for the module.
+# Read by: humans (onboarding), agents (scoping), CI (fitness functions).
+# Any divergence between this file and the code fails CI.
+
+module:
+  name: "order-simulator"
+
+  responsibility: >-
+    Simulates trades, whale activity and price impact for major crypto pairs locally
+
+  owner: "damo-pmu"
+  contact: "@damo-pmu"
+  lifecycle: proposed
+  criticality: "standard"
+  user_facing: true
+
+provides: []
+consumes: []
+
+dependencies: []
+commands:
+  check:
+    - echo "no lint yet"
+  test:
+    - echo "no tests yet"
+  bootstrap:
+    - echo "bootstrap placeholder"
+docs:
+  readme: README.md
+  agents: AGENTS.md
