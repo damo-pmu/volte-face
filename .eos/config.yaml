@@ -18,4 +18,6 @@ modules:
     path: modules/wallet-gateway
   - name: forensic-collector
     path: modules/forensic-collector
+  - name: app
+    path: modules/app
 adapters: {}

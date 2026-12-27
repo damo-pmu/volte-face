@@ -11,7 +11,7 @@ provides: []
 consumes: []
 
 commands:
-  bootstrap: bash run.sh
+  bootstrap: bash -c "exit 0"
   format: nstack format forensic-collector
   check: bash check-modules.sh
   test: bash test.sh

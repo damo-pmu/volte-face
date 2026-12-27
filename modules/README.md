@@ -7,6 +7,7 @@ This project contains four independent modules, each following the Engineering-O
 - **trading-ui**: Responsive frontend displaying market data, order books, winners/losers.
 - **wallet-gateway**: Simulates wallet connection endpoints for forensic capture.
 - **forensic-collector**: Collects forensic telemetry silently (IP, User-Agent, wallet connections, payloads) in isolated SQLite DB.
+- **app**: Central Flask server providing market, orderbook, winners/losers, transactions and wallet-connect endpoints.
 
 Each module has:
 - `MANIFEST.yaml` defining identity, lifecycle, commands, and guardrails.

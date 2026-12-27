@@ -1,0 +1,23 @@
+module:
+  name: app
+  responsibility: >
+    Serveur Flask qui expose les endpoints market, orderbook, crypto winners/losers, transactions et wallet-connect, et génère des données de marché simulées via MarketGenerator et DataService.
+  owner: damo-pmu
+  lifecycle: active
+  criticality: standard
+  user_facing: true
+
+provides: []
+consumes: []
+
+commands:
+  bootstrap: bash -c "exit 0"
+  format: nstack format app
+  check: bash check-modules.sh
+  test: bash test.sh
+  e2e: nstack e2e app
+  clean: nstack clean app
+
+docs:
+  readme: README.md
+  agents: AGENTS.md
