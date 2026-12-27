@@ -24,6 +24,7 @@ lots:
   - id: L2
     deliverables: [D3]
     alone: "wallet-session is its own module, its own review and verifier; independent failure blocks nothing else"
+accepted_on: 2026-12-27
 # What needs a person:
 # | Deliverable | Who | The literal gesture |
 # |---|---|---|
