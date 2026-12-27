@@ -10,7 +10,7 @@ Les exigences produit (PDR-0001, PDR-0002) nécessitent une façade publique cr�
 ### Séparation stricte
 - **Façade publique** : application Flask exposant des endpoints de marché, order book, historique et wallet connect.
 - **Moteur de télémétrie** : bibliothèque/logging isolée, branchée sur les mêmes handlers mais sans exposition directe dans l'UI.
-- **Base forensique** : stockage dans un fichier SQLite distinct (`telemetry.db`) en dehors de la base de données métier.
+- **Base de télémétrie** : stockage dans un fichier SQLite distinct (`telemetry.db`) en dehors de la base de données métier.
 
 ### Stack Retenue
 | Couche | Technologie | Justification |
@@ -29,8 +29,8 @@ Les exigences produit (PDR-0001, PDR-0002) nécessitent une façade publique cr�
 
 ## Conséquences
 - La façade reste crédible tout en étant totalement détachée du moteur de collecte.
-- Les tests de sécurité peuvent cibler la façade sans exposer la logique forensique.
-- La base de données forensique peut être chiffrée/hachée pour garantir l'intégrité des preuves.
+- Les tests de sécurité peuvent cibler la façade sans exposer la logique de télémétrie.
+- La base de données de télémétrie peut être chiffrée/hachée pour garantir l'intégrité des preuves.
 - Toute évolution de l'UI reste indépendante du schéma de télémétrie.
 
 ## Alternatives écartées

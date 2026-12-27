@@ -34,7 +34,7 @@ Spécifier le volet trading de la façade : génération de données de marché 
 ## Transactions Simulées
 - 10 transactions toutes les 30 s.
 - Champs : timestamp, from, to, amount (en USD), token (ETH, USDT, SOL), tx_hash.
-- Loggés silencieusement dans base de données forensique isolée.
+- Loggés silencieusement dans base de données de télémétrie isolée.
 
 ## Acceptance Criteria
 - [ ] API `/api/crypto/winners` renvoie 5 paires avec `price_change_7d` et `price_usd`.

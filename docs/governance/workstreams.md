@@ -9,7 +9,7 @@
 | **FEAT-UI** | Implémenter la façade UI (HTML/CSS/JS) | templates/, static/, UI components | Expert UI/UX | `[FEAT-UI]` |
 | **FEAT-DATA** | Générateur de données de marché, transactions, whales | modules/market-data/src/data_generator.py, mock data sets | Expert Data | `[FEAT-DATA]` |
 | **FEAT-WALLET** | Connexions wallet simulées, capture de payloads | API `/api/wallet/connect`, logique UI | Expert UI/UX | `[FEAT-WALLET]` |
-| **SEC-TELEMETRY** | Implémenter la collecte forensique silencieuse | tables `interactions`, `wallet_connections`, `injection_attempts`, logs hashés | Expert Cybersécurité, Expert IA | `[SEC-TELEMETRY]` |
+| **SEC-TELEMETRY** | Implémenter la collecte de télémétrie produit | tables `interactions`, `wallet_connections`, `injection_attempts`, logs hashés | Expert Cybersécurité, Expert IA | `[SEC-TELEMETRY]` |
 | **TEST** | Tests unitaires, d'intégration, d'intrusion | tests/, CI pipeline | Expert QA | `[TEST]` |
 
 ## Cycles de Développement (Milestones)
@@ -18,7 +18,7 @@
 |-------|----------|----------------------|---------------|
 | **Cycle 1 – Fondations & Contrats** | Mettre en place la structure du projet, les contrats d'interface, les workflows de base | - Workstreams définis<br>- PDR & ADR rédigés<br>- Repo initialisé, CI configuré | 1 semaine |
 | **Cycle 2 – Générateur de Marché & Façade UI** | Générer des données réalistes, implémenter la façade UI | - modules/market-data/src/data_generator.py finalisé<br>- UI HTML/CSS/JS fonctionnelle<br>- API `/api/market`, `/api/orderbook` opérationnelles | 2 semaines |
-| **Cycle 3 – Connexions Wallet Simulées & Collecte Forensique** | Simuler les connexions wallet, capturer les payloads | - API `/api/wallet/connect` fonctionnelle<br>- Tables forensiques créées et testées | 2 semaines |
+|| **Cycle 3 – Connexions Wallet Simulées & Collecte de Télémétrie** | Simuler les connexions wallet, capturer les payloads | - API `/api/wallet/connect` fonctionnelle<br>- Tables de télémétrie créées et testées | 2 semaines |
 | **Cycle 4 – Guardrails, Durcissement & Tests** | Valider la conformité, CI/CD, tests de bout en bout | - Tests unitaires et d'intégration<br>- CI pipeline vérifiée<br>- Documentation finale | 1 semaine |
 
 ## Milestones GitHub (Lots)
@@ -35,9 +35,9 @@
   *Issues*: `[FEAT-UI]`, `[FEAT-WALLET]`  
   *Livrables*: UI responsive, wallet‑connect form, tableau de bord, tests de rendu.
 
-- **Milestone 4 – Collecte Forensique & Guardrails**  
+- **Milestone 4 – Collecte de Télémétrie & Guardrails**  
   *Issues*: `[SEC-TELEMETRY]`, `[TEST]`, `[FEAT-WALLET]`  
-  *Livrables*: Tables forensiques créées, logs hashés, CI vérifie l'intégrité des logs, tests d'intrusion.
+  *Livrables*: Tables de télémétrie créées, logs hashés, CI vérifie l'intégrité des logs, tests d'intrusion.
 
 ## Règles de Validation (Checkpoint)
 

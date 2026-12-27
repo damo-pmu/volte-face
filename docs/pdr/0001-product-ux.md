@@ -1,7 +1,7 @@
 # PDR-0001 — Product / UX Specification
 
 ## Objective
-Définir l'expérience utilisateur de la façade de trading crypto : un site haut-de-gamme, crédible et fluide, destiné à attirer des utilisateurs (attaquants potentiels) sans révéler la nature réelle de la plateforme.
+Définir l'expérience utilisateur de la façade de trading crypto : un site haut-de-gamme, crédible et fluide, destiné à être utilisé sans révéler la nature réelle de la plateforme.
 
 ## Parcours Utilisateur
 1. **Accueil** — Landing page moderne (thème sombre/clair auto, design “high-end”, rapide).
@@ -17,7 +17,7 @@ Définir l'expérience utilisateur de la façade de trading crypto : un site hau
 - Palette sombre avec accents néon pour mettre en valeur les prix et appels à l'action.
 - Drapeaux pays (🇺🇸 🇩🇪 🇬🇧 🇯🇵 🇭🇰) pour les indices.
 - Typographie sans-serif, espacements généreux, cartes avec ombre légère.
-- Aucune mention de "honeypot", "trap", "attacker" ou "security research" visible.
+- Aucune mention d'objectif de recherche ou de dispositif d'analyse visible dans le code front-end.
 
 ## Modules de la Plateforme
 | Module | Fonction | Statut |
@@ -39,4 +39,4 @@ Définir l'expérience utilisateur de la façade de trading crypto : un site hau
 - [ ] Page d'accueil charge sans erreur et affiche le design attendu.
 - [ ] Connexion wallet affiche un formulaire sans appeler de réseau blockchain réel.
 - [ ] Carnet d'ordres et données de marché sont cohérents et se rafraîchissent automatiquement.
-- [ ] Aucune mention de honeypot ou de piège visible dans le code front‑end.
+- Aucune mention d'objectif de recherche ou de piège visible dans le code front-end.
