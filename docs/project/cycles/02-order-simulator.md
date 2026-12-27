@@ -1,6 +1,6 @@
 ---
 goal: "order-simulator module simulates trades, whale activity and price impact; wallet-session module simulates wallet connect/disconnect as UI placeholder; telemetry collector captures visitor interactions append-only"
-status: proposed
+status: accepted
 appetite_weeks: 1
 start: 2027-01-03
 end: 2027-01-10
